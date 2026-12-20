@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mimou-editor-photograph.vercel.app/sitemap.xml

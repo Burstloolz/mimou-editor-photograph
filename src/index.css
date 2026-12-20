@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@property --bg-center {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #134E5E;
+}
+
+@property --bg-mid {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0A2630;
+}
+
+@property --bg-edge {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #040B0F;
+}
+
+@property --bg-accent-glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(245, 158, 11, 0.28);
+}
+
+:root {
+  --font-display: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-ui: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #0B0D10;
+  font-family: var(--font-body);
+  color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.cinema-stage-bg,
+.editorial-stage-bg {
+  background-image:
+    radial-gradient(circle at 52% 45%, var(--bg-center) 0%, var(--bg-mid) 46%, var(--bg-edge) 92%),
+    radial-gradient(circle at 80% 82%, var(--bg-accent-glow) 0%, transparent 48%);
+  transition:
+    --bg-center 820ms ease-in-out,
+    --bg-mid 820ms ease-in-out,
+    --bg-edge 820ms ease-in-out,
+    --bg-accent-glow 820ms ease-in-out;
+}
+
+.cinema-grain,
+.subtle-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+.subtle-scroll::-webkit-scrollbar,
+.editorial-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.subtle-scroll::-webkit-scrollbar-track,
+.editorial-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.subtle-scroll::-webkit-scrollbar-thumb,
+.editorial-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+}
+.subtle-scroll::-webkit-scrollbar-thumb:hover,
+.editorial-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
